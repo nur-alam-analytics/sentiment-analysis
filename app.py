@@ -25,7 +25,14 @@ st.set_page_config(page_title="Customer Sentiment Dashboard", page_icon="💬", 
 NEG, NEU, POS = "#DC2626", "#94A3B8", "#059669"
 COLOR_MAP = {"negative": NEG, "neutral": NEU, "positive": POS}
 
-nltk.download("vader_lexicon", quiet=True)
+@st.cache_resource
+def load_vader_analyzer():
+    """Load VADER once; keep the main classifier usable if the lexicon is unavailable."""
+    try:
+        nltk.download("vader_lexicon", quiet=True)
+        return SentimentIntensityAnalyzer()
+    except (LookupError, OSError, RuntimeError):
+        return None
 
 
 @st.cache_data
@@ -261,9 +268,12 @@ with tab_try:
         fig.update_layout(showlegend=False, yaxis_tickformat=".0%")
         st.plotly_chart(fig, use_container_width=True)
 
-        sia = SentimentIntensityAnalyzer()
-        vader_score = sia.polarity_scores(user_text)["compound"]
-        st.caption(f"For comparison, the rule-based VADER compound score is {vader_score:.2f} (range -1 to +1).")
+        sia = load_vader_analyzer()
+        if sia is not None:
+            vader_score = sia.polarity_scores(user_text)["compound"]
+            st.caption(f"For comparison, the rule-based VADER compound score is {vader_score:.2f} (range -1 to +1).")
+        else:
+            st.info("The optional VADER comparison is unavailable. The trained sentiment prediction is still available.")
 
 # ---------------------------------------------------------------------------
 with tab_reco:
