@@ -121,7 +121,7 @@ with st.spinner("Cleaning text and training model..."):
     model, vectorizer, metrics, X_test_text, y_test, preds, probs = train_model(df)
 
 st.sidebar.markdown("---")
-st.sidebar.caption("[View the full notebook & methodology on GitHub](https://github.com/NurMithu)")
+st.sidebar.caption("[View the full notebook & methodology on GitHub](https://github.com/nur-alam-analytics/sentiment-analysis)")
 
 # ---------------------------------------------------------------------------
 sentiment_counts = df["airline_sentiment"].value_counts()
@@ -285,7 +285,7 @@ with tab_reco:
 - **Benchmark against competitors/peers**, not just your own trend line — the "Brand Comparison" tab shows this is often more actionable than viewing your own sentiment in isolation.
 """
     st.markdown(reco_text)
-    st.link_button("📓 View the full notebook & methodology on GitHub", "https://github.com/NurMithu")
+    st.link_button("📓 View the full notebook & methodology on GitHub", "https://github.com/nur-alam-analytics/sentiment-analysis")
 
 st.markdown("---")
 st.caption(
