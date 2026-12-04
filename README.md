@@ -11,6 +11,8 @@ End-to-end sentiment classification case study — five modeling approaches comp
 ## Live Demo
 
 🔗 **[Try the live dashboard](https://sentiment-analysis-ytcvdn7yhftrexed7yoczj.streamlit.app/)** 
+The dashboard caches its optional VADER comparison resource. If the VADER lexicon cannot be downloaded in the hosted environment, the trained TF-IDF/Logistic Regression prediction remains available and the optional comparison is clearly marked unavailable.
+
 ## Overview
 
 Businesses with any public-facing customer channel generate a constant stream of feedback they rarely have time to systematically read. This project builds a pipeline that automatically classifies sentiment, identifies *why* customers are unhappy (not just that they are), and benchmarks brands against each other — the kind of analysis a business would otherwise pay a social-listening tool a monthly subscription for.
