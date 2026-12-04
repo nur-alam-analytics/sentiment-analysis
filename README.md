@@ -101,8 +101,8 @@ An early version of the text-cleaning step silently destroyed negation — `"wou
 
 ### Notebook
 ```bash
-git clone https://github.com/NurMithu/sentiment-analysis-customer-feedback.git
-cd sentiment-analysis-customer-feedback
+git clone https://github.com/nur-alam-analytics/sentiment-analysis.git
+cd sentiment-analysis
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 jupyter notebook Sentiment_Analysis_Airlines.ipynb
