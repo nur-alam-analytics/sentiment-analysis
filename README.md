@@ -79,10 +79,10 @@ Public **Twitter US Airline Sentiment** dataset — 14,640 tweets about six majo
 | Model | Accuracy | Macro F1 |
 |---|---|---|
 | VADER (rule-based, zero training) | 54.7% | 0.513 |
-| Naive Bayes (TF-IDF) | 73.1% | 0.579 |
-| **Logistic Regression (TF-IDF, class-weighted)** | 75.5% | **0.714** |
-| Random Forest (TF-IDF, class-weighted) | 67.7% | 0.648 |
-| XGBoost (TF-IDF) | 75.0% | 0.647 |
+| Naive Bayes (TF-IDF) | 73.7% | 0.592 |
+| **Logistic Regression (TF-IDF, class-weighted)** | 75.5% | **0.713** |
+| Random Forest (TF-IDF, class-weighted) | 67.3% | 0.648 |
+| XGBoost (TF-IDF) | 75.3% | 0.650 |
 
 > **Macro F1 (not accuracy) is the primary metric** — it weighs all three classes equally, so a model that's great at spotting negative tweets but weak on neutral/positive ones (the majority class here is negative, ~63%) can't hide behind a high accuracy score. Logistic Regression wins clearly on Macro F1 despite XGBoost posting a similar raw accuracy — evidence the LR model handles the harder minority classes (neutral, positive) meaningfully better.
 
