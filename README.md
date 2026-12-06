@@ -43,7 +43,7 @@ sentiment-analysis-customer-feedback/
 
 ## Dataset
 
-Public **Twitter US Airline Sentiment** dataset — 14,640 tweets about six major US airlines (United, US Airways, American, Southwest, Delta, Virgin America), collected February 2015, each hand-labeled positive, neutral, or negative, with negative tweets further labeled by *reason* (customer service, late flight, lost luggage, etc.). No sampling required — the full dataset is 3.4MB, well within GitHub's limits.
+Public **Twitter US Airline Sentiment** dataset — 14,640 tweets about six major US airlines (United, US Airways, American, Southwest, Delta, Virgin America), collected February 2015, each labeled positive, neutral, or negative, with negative tweets further labeled by *reason* (customer service, late flight, lost luggage, etc.). The dataset originated from CrowdFlower's Data for Everyone library and is distributed on Kaggle under **CC BY-NC-SA 4.0**. Source: https://www.kaggle.com/crowdflower/twitter-airline-sentiment/. The dataset is included for a non-commercial portfolio demonstration; do not use it in a paid client deliverable or commercial product without confirming that your intended use is permitted. The repository's MIT license covers the project's code, not the dataset.
 
 | Column | Description |
 |---|---|
@@ -133,7 +133,8 @@ Full detail in Module 15 of the notebook.
 ## Limitations & Future Work
 
 - Neutral-class detection is the hardest of the three classes (visible in the confusion matrix) — neutral tweets are often genuinely ambiguous even to a human reader, a known challenge in sentiment analysis broadly.
-- This is 2015 airline-specific data; sentiment vocabulary and slang shift over time and across industries — a production system should be retrained periodically on fresh, in-domain data.
+- This is 2015 airline-specific data; sentiment vocabulary and slang shift over time and across industries. A different business needs fresh, in-domain labelled data and a new evaluation before any deployment.
+- The source dataset is marked CC BY-NC-SA 4.0. This portfolio analysis is a non-commercial demonstration; commercial reuse requires checking the dataset licence and obtaining any permissions needed. The MIT code licence does not relicense the source data.
 - TF-IDF treats words independently of order/context beyond bigrams; a transformer-based embedding model (e.g., DistilBERT) would likely improve accuracy further, at higher compute cost — a natural next iteration.
 - No hyperparameter search was run — parameters used are reasonable defaults, not tuned.
 
