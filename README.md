@@ -123,7 +123,7 @@ streamlit run app.py
 
 ## Business Recommendations (Summary)
 
-- **Deploy the trained Logistic Regression model for ongoing social listening** — it meaningfully outperforms the zero-training-cost VADER baseline, which is worth confirming empirically before investing in a trained pipeline, not assuming.
+- **Use Logistic Regression as the strongest candidate on this airline dataset** — it outperforms the zero-training-cost VADER baseline on the held-out sample. Before use with another brand or industry, collect representative, current, labelled feedback and validate the model in that domain; these results do not establish production readiness.
 - **Customer service response quality is the single largest lever** — the top driver of negative sentiment by a wide margin, ahead of operational issues, meaning it's a controllable, trainable factor.
 - **Benchmark competitors, not just yourself** — the gap between the best- and worst-performing airline here is enormous; sentiment is far more actionable compared against peers.
 - **Use the extracted top words as a lightweight, ongoing "what's changing" signal** — a sudden new negative word entering the top list is often an early warning of an emerging issue.
